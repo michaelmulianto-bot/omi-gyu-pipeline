@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omi Gyu — Sales Pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c8902a;--dark:#1a1007;--cream:#fdf6ec;--muted:#8a7560;--border:#e8dfd0;--white:#ffffff;--green:#3B6D11;--green-bg:#EAF3DE;--amber-bg:#FAEEDA;--amber:#854F0B;--blue:#0C447C;--blue-bg:#E6F1FB;--red:#791F1F;--red-bg:#FCEBEB;--purple:#3C3489;--purple-bg:#EEEDFE;--pink:#72243E;--pink-bg:#FBEAF0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh}
+header{background:var(--dark);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;color:var(--dark);font-size:14px;font-weight:700}
+.logo-text{color:var(--cream);font-size:15px;font-weight:500}
+.logo-sub{color:#a07840;font-size:11px;letter-spacing:1px}
+.header-actions{display:flex;gap:8px}
+main{max-width:1200px;margin:0 auto;padding:24px 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.stat-val{font-size:24px;font-weight:500;color:var(--dark);font-family:'DM Serif Display',serif}
+.stat-val.gold{color:var(--gold)}
+.stat-val.green{color:var(--green)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input[type=text],input[type=date],input[type=number],select,textarea{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--dark);outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.search-input{width:220px}
+@media(max-width:480px){.search-input{width:100%}}
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--dark);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--cream);border-color:var(--muted)}
+.btn-primary{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.btn-primary:hover{background:#2d1f0d}
+.btn-sm{padding:5px 10px;font-size:12px}
+.table-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+thead th{background:#f7f2ea;font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fdf9f3}
+.total-row td{background:#f7f2ea;font-weight:500;border-top:1px solid var(--border)}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.badge-prospect{background:var(--blue-bg);color:var(--blue)}
+.badge-visited{background:var(--amber-bg);color:var(--amber)}
+.badge-followup{background:var(--purple-bg);color:var(--purple)}
+.badge-negotiation{background:var(--pink-bg);color:var(--pink)}
+.badge-closed{background:var(--green-bg);color:var(--green)}
+.badge-lost{background:var(--red-bg);color:var(--red)}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-icon{font-size:32px;margin-bottom:10px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(26,16,7,.5);z-index:200;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--white);border-radius:16px;padding:24px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-header h3{font-family:'DM Serif Display',serif;font-size:20px;color:var(--dark)}
+.close-btn{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);padding:4px;line-height:1}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+.form-row input,.form-row select,.form-row textarea{width:100%}
+.form-row textarea{min-height:72px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr}}
+.total-preview{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.total-preview span{font-weight:500;color:var(--green);font-size:15px}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.loading{text-align:center;padding:48px;color:var(--muted)}
+.spinner{width:28px;height:28px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--dark);color:var(--cream);padding:12px 18px;border-radius:10px;font-size:13px;z-index:999;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.mobile-cards{display:none}
+@media(max-width:700px){.table-card{display:none}.mobile-cards{display:block}}
+.visit-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.visit-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.visit-card-client{font-weight:500;font-size:15px}
+.visit-card-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.visit-card-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--border)}
+.visit-card-row:last-of-type{border-bottom:none}
+.visit-card-row .lbl{color:var(--muted)}
+.visit-card-notes{font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.visit-card-actions{margin-top:12px;display:flex;justify-content:flex-end}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">OG</div>
+    <div>
+      <div class="logo-text">Omi Gyu</div>
+      <div class="logo-sub">Sales Pipeline</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-sm" onclick="exportCSV()">Export CSV</button>
+    <button class="btn btn-primary btn-sm" onclick="openModal()">+ Add visit</button>
+  </div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-label">Total visits</div><div class="stat-val" id="s-total">—</div></div>
+    <div class="stat-card"><div class="stat-label">Active leads</div><div class="stat-val gold" id="s-active">—</div></div>
+    <div class="stat-card"><div class="stat-label">Closed deals</div><div class="stat-val green" id="s-closed">—</div></div>
+    <div class="stat-card"><div class="stat-label">Pipeline value</div><div class="stat-val gold" id="s-pipeline" style="font-size:16px;padding-top:5px">—</div></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" class="search-input" id="search" placeholder="Search client, location..." oninput="renderTable()">
+    <select id="filterSales" onchange="renderTable()"><option value="">All salesmen</option></select>
+    <select id="filterStatus" onchange="renderTable()">
+      <option value="">All stages</option>
+      <option>Prospect</option><option>Visited</option><option>Follow-up</option>
+      <option>Negotiation</option><option>Closed</option><option>Lost</option>
+    </select>
+    <select id="filterMonth" onchange="renderTable()"><option value="">All months</option></select>
+    <button class="btn btn-sm" onclick="loadData()">&#8635; Refresh</button>
+  </div>
+
+  <div id="loadingDiv" class="loading"><div class="spinner"></div><p>Connecting to Google Sheets...</p></div>
+  <div class="table-card" id="tableCard" style="display:none">
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Date</th><th>Salesman</th><th>Client</th><th>Location</th>
+          <th>Cut</th><th>Qty (kg)</th><th>Price (Rp/kg)</th><th>Total value</th>
+          <th>Stage</th><th>Follow-up</th><th>Notes</th><th></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="mobile-cards" id="mobileCards"></div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add visit</h3>
+      <button class="close-btn" onclick="closeModal()">&#x2715;</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Visit date</label><input type="date" id="f-date"></div>
+      <div class="form-row"><label>Follow-up date</label><input type="date" id="f-followup"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Salesman</label><input type="text" id="f-sales" placeholder="e.g. Budi"></div>
+      <div class="form-row"><label>Stage</label>
+        <select id="f-status">
+          <option>Prospect</option><option>Visited</option><option>Follow-up</option>
+          <option>Negotiation</option><option>Closed</option><option>Lost</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Client / restaurant</label><input type="text" id="f-client" placeholder="e.g. Resto Sakura"></div>
+      <div class="form-row"><label>Location / area</label><input type="text" id="f-location" placeholder="e.g. Kemang, Jakarta"></div>
+    </div>
+    <div class="form-row"><label>Cut of interest</label>
+      <select id="f-cut">
+        <option value="">— Select cut —</option>
+        <option>Tenderloin</option><option>Ribeye Roll</option><option>Strip Loin</option>
+        <option>Chuck Roll</option><option>Shoulder Clod</option><option>Chuck Tender</option>
+        <option>Top Round</option><option>Knuckle</option><option>Gooseneck Round</option>
+        <option>Chuck Ribs</option><option>Multiple cuts</option>
+      </select>
+    </div>
+    <div class="form-grid">
+      <div class="form-row"><label>Quantity (kg)</label><input type="number" id="f-qty" placeholder="e.g. 10" min="0" step="0.5" oninput="calcTotal()"></div>
+      <div class="form-row"><label>Quoted price (Rp/kg)</label><input type="number" id="f-price" placeholder="e.g. 2700000" oninput="calcTotal()"></div>
+    </div>
+    <div class="form-row">
+      <label>Total value</label>
+      <div class="total-preview">Total: <span id="f-total">—</span></div>
+    </div>
+    <div class="form-row"><label>Notes / update</label><textarea id="f-notes" placeholder="What happened? Objections, next steps, price discussion..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEntry()" id="saveBtn">Save entry</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================
+// STEP 1: Paste your Google Apps Script Web App URL below
+// =========================================================
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5oKXXtS32sI2hjJhzHVzL1eusCJQYGUkYa8ryuB0iyeGm0RyqDa3yDRJRkPAt8i14IA/exec';
+// =========================================================
+
+let allData = [];
+let editRowIndex = null;
+const statusClass = {'Prospect':'prospect','Visited':'visited','Follow-up':'followup','Negotiation':'negotiation','Closed':'closed','Lost':'lost'};
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function fmt(d){if(!d)return'—';const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2)}
+function fmtRp(n){if(!n||n==0)return'—';return'Rp '+Math.round(n).toLocaleString('id-ID')}
+function today(){return new Date().toISOString().slice(0,10)}
+
+function showToast(msg,dur=2800){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+function calcTotal(){
+  const qty=parseFloat(document.getElementById('f-qty').value)||0;
+  const price=parseFloat(document.getElementById('f-price').value)||0;
+  document.getElementById('f-total').textContent=qty&&price?fmtRp(qty*price):'—';
+}
+
+async function loadData(){
+  document.getElementById('loadingDiv').style.display='block';
+  document.getElementById('tableCard').style.display='none';
+  document.getElementById('mobileCards').innerHTML='';
+
+  if(APPS_SCRIPT_URL==='YOUR_APPS_SCRIPT_URL_HERE'){
+    allData=[
+      {row:2,date:'2025-04-01',sales:'Budi',client:'Resto Sakura',location:'Kemang, Jakarta',cut:'Tenderloin',qty:5,price:2700000,status:'Closed',followup:'',notes:'Order confirmed 5kg/week.'},
+      {row:3,date:'2025-04-03',sales:'Andi',client:'Hotel Mulia',location:'Senayan, Jakarta',cut:'Ribeye Roll',qty:10,price:2400000,status:'Negotiation',followup:'2025-04-10',notes:'Waiting for F&B manager approval.'},
+      {row:4,date:'2025-04-05',sales:'Budi',client:'Warung Wagyu',location:'Bandung',cut:'Strip Loin',qty:8,price:2600000,status:'Visited',followup:'2025-04-08',notes:'Owner liked sample.'},
+      {row:5,date:'2025-04-07',sales:'Andi',client:'Steakhouse 88',location:'BSD, Tangerang',cut:'Chuck Roll',qty:15,price:1400000,status:'Follow-up',followup:'2025-04-12',notes:'Comparing with another supplier.'},
+      {row:6,date:'2025-04-09',sales:'Reza',client:'Kafe Omakase',location:'Menteng, Jakarta',cut:'Multiple cuts',qty:0,price:0,status:'Prospect',followup:'2025-04-15',notes:'New lead from referral.'},
+    ];
+    document.getElementById('loadingDiv').style.display='none';
+    document.getElementById('tableCard').style.display='block';
+    renderTable();
+    showToast('Demo mode — connect your Google Sheet to go live');
+    return;
+  }
+  try{
+    const res=await fetch(APPS_SCRIPT_URL+'?action=get');
+    const json=await res.json();
+    allData=json.data||[];
+    document.getElementById('loadingDiv').style.display='none';
+    document.getElementById('tableCard').style.display='block';
+    renderTable();
+    showToast('Loaded '+allData.length+' entries');
+  }catch(e){
+    document.getElementById('loadingDiv').innerHTML='<p style="color:#A32D2D;font-size:14px">Could not connect to Google Sheets.<br>Check your Apps Script URL in index.html</p>';
+  }
+}
+
+function renderTable(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const fs=document.getElementById('filterSales').value;
+  const fst=document.getElementById('filterStatus').value;
+  const fm=document.getElementById('filterMonth').value;
+  let data=allData.filter(e=>{
+    if(search&&!(e.client+e.location+e.sales+(e.notes||'')).toLowerCase().includes(search))return false;
+    if(fs&&e.sales!==fs)return false;
+    if(fst&&e.status!==fst)return false;
+    if(fm&&(!e.date||!e.date.startsWith(fm)))return false;
+    return true;
+  });
+  updateStats();updateFilters();
+  const tbody=document.getElementById('tbody');
+  if(!data.length){
+    const empty='<div class="empty"><div class="empty-icon">&#128203;</div><p>No entries found</p></div>';
+    tbody.innerHTML='<tr><td colspan="12">'+empty+'</td></tr>';
+    document.getElementById('mobileCards').innerHTML=empty;
+    return;
+  }
+  const tQty=data.reduce((s,e)=>s+(parseFloat(e.qty)||0),0);
+  const tVal=data.reduce((s,e)=>s+((parseFloat(e.qty)||0)*(parseFloat(e.price)||0)),0);
+  tbody.innerHTML=data.map(e=>{
+    const val=(parseFloat(e.qty)||0)*(parseFloat(e.price)||0);
+    return`<tr>
+      <td>${fmt(e.date)}</td>
+      <td>${e.sales}</td>
+      <td style="font-weight:500">${e.client}</td>
+      <td style="color:var(--muted)">${e.location||'—'}</td>
+      <td>${e.cut||'—'}</td>
+      <td style="text-align:right">${e.qty?e.qty+' kg':'—'}</td>
+      <td style="text-align:right">${fmtRp(e.price)}</td>
+      <td style="text-align:right;font-weight:${val>0?'500':'400'};color:${val>0?'var(--green)':'var(--muted)'}">
+        ${val>0?fmtRp(val):'—'}</td>
+      <td><span class="badge badge-${statusClass[e.status]||'prospect'}">${e.status}</span></td>
+      <td style="color:var(--muted)">${fmt(e.followup)}</td>
+      <td style="color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e.notes||''}">${e.notes||'—'}</td>
+      <td><button class="btn btn-sm" onclick="editEntry(${e.row})">Edit</button></td>
+    </tr>`;
+  }).join('')+
+  `<tr class="total-row">
+    <td colspan="5" style="text-align:right;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px">Totals (filtered)</td>
+    <td style="text-align:right">${tQty>0?tQty.toFixed(1)+' kg':'—'}</td>
+    <td></td>
+    <td style="text-align:right;color:var(--green)">${tVal>0?fmtRp(tVal):'—'}</td>
+    <td colspan="4"></td>
+  </tr>`;
+  document.getElementById('mobileCards').innerHTML=data.map(e=>{
+    const val=(parseFloat(e.qty)||0)*(parseFloat(e.price)||0);
+    return`<div class="visit-card">
+      <div class="visit-card-top">
+        <div><div class="visit-card-client">${e.client}</div>
+        <div class="visit-card-meta">${e.sales} &bull; ${fmt(e.date)}</div></div>
+        <span class="badge badge-${statusClass[e.status]||'prospect'}">${e.status}</span>
+      </div>
+      <div class="visit-card-row"><span class="lbl">Location</span><span>${e.location||'—'}</span></div>
+      <div class="visit-card-row"><span class="lbl">Cut</span><span>${e.cut||'—'}</span></div>
+      <div class="visit-card-row"><span class="lbl">Qty</span><span>${e.qty?e.qty+' kg':'—'}</span></div>
+      <div class="visit-card-row"><span class="lbl">Price/kg</span><span>${fmtRp(e.price)}</span></div>
+      <div class="visit-card-row"><span class="lbl">Total</span><span style="color:var(--green);font-weight:500">${val>0?fmtRp(val):'—'}</span></div>
+      <div class="visit-card-row"><span class="lbl">Follow-up</span><span>${fmt(e.followup)}</span></div>
+      ${e.notes?`<div class="visit-card-notes">${e.notes}</div>`:''}
+      <div class="visit-card-actions"><button class="btn btn-sm" onclick="editEntry(${e.row})">Edit</button></div>
+    </div>`;
+  }).join('');
+}
+
+function updateStats(){
+  const active=allData.filter(e=>!['Closed','Lost'].includes(e.status)).length;
+  const closed=allData.filter(e=>e.status==='Closed').length;
+  const pipeline=allData.filter(e=>!['Closed','Lost'].includes(e.status)).reduce((s,e)=>s+((parseFloat(e.qty)||0)*(parseFloat(e.price)||0)),0);
+  document.getElementById('s-total').textContent=allData.length;
+  document.getElementById('s-active').textContent=active;
+  document.getElementById('s-closed').textContent=closed;
+  document.getElementById('s-pipeline').textContent=pipeline>0?fmtRp(pipeline):'Rp 0';
+}
+
+function updateFilters(){
+  const sel=document.getElementById('filterSales');
+  const cur=sel.value;
+  const names=[...new Set(allData.map(e=>e.sales))].sort();
+  sel.innerHTML='<option value="">All salesmen</option>'+names.map(n=>`<option value="${n}"${n===cur?' selected':''}>${n}</option>`).join('');
+  const ms=document.getElementById('filterMonth');
+  const curm=ms.value;
+  const months=[...new Set(allData.filter(e=>e.date).map(e=>e.date.slice(0,7)))].sort().reverse();
+  ms.innerHTML='<option value="">All months</option>'+months.map(m=>{
+    const[y,mo]=m.split('-');
+    return`<option value="${m}"${m===curm?' selected':''}>${MONTHS[parseInt(mo)-1]} ${y}</option>`;
+  }).join('');
+}
+
+function openModal(){
+  editRowIndex=null;
+  document.getElementById('modalTitle').textContent='Add visit';
+  document.getElementById('f-date').value=today();
+  ['f-followup','f-sales','f-client','f-location','f-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-cut').value='';
+  document.getElementById('f-status').value='Visited';
+  document.getElementById('f-qty').value='';
+  document.getElementById('f-price').value='';
+  document.getElementById('f-total').textContent='—';
+  document.getElementById('overlay').classList.add('open');
+}
+
+function editEntry(rowIndex){
+  const e=allData.find(x=>x.row===rowIndex);
+  if(!e)return;
+  editRowIndex=rowIndex;
+  document.getElementById('modalTitle').textContent='Edit visit';
+  document.getElementById('f-date').value=e.date||'';
+  document.getElementById('f-followup').value=e.followup||'';
+  document.getElementById('f-sales').value=e.sales||'';
+  document.getElementById('f-client').value=e.client||'';
+  document.getElementById('f-location').value=e.location||'';
+  document.getElementById('f-cut').value=e.cut||'';
+  document.getElementById('f-status').value=e.status||'Visited';
+  document.getElementById('f-qty').value=e.qty||'';
+  document.getElementById('f-price').value=e.price||'';
+  document.getElementById('f-notes').value=e.notes||'';
+  calcTotal();
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+
+async function saveEntry(){
+  const entry={
+    row:editRowIndex,
+    date:document.getElementById('f-date').value,
+    followup:document.getElementById('f-followup').value,
+    sales:document.getElementById('f-sales').value.trim()||'Unknown',
+    client:document.getElementById('f-client').value.trim()||'Unknown',
+    location:document.getElementById('f-location').value.trim(),
+    cut:document.getElementById('f-cut').value,
+    qty:parseFloat(document.getElementById('f-qty').value)||0,
+    price:parseFloat(document.getElementById('f-price').value)||0,
+    status:document.getElementById('f-status').value,
+    notes:document.getElementById('f-notes').value.trim(),
+  };
+  const btn=document.getElementById('saveBtn');
+  btn.textContent='Saving...';btn.disabled=true;
+  if(APPS_SCRIPT_URL==='YOUR_APPS_SCRIPT_URL_HERE'){
+    if(editRowIndex){const i=allData.findIndex(x=>x.row===editRowIndex);allData[i]=entry;}
+    else{entry.row=allData.length+2;allData.unshift(entry);}
+    closeModal();renderTable();
+    showToast(editRowIndex?'Updated (demo mode)':'Added (demo mode)');
+    btn.textContent='Save entry';btn.disabled=false;
+    return;
+  }
+  try{
+    await fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({action:editRowIndex?'update':'add',entry})});
+    closeModal();await loadData();
+    showToast(editRowIndex?'Entry updated!':'Entry added!');
+  }catch(e){showToast('Error saving. Please try again.');}
+  btn.textContent='Save entry';btn.disabled=false;
+}
+
+function exportCSV(){
+  const headers=['Visit date','Salesman','Client','Location','Cut','Qty (kg)','Price (Rp/kg)','Total value (Rp)','Stage','Follow-up date','Notes'];
+  const rows=allData.map(e=>[e.date,e.sales,e.client,e.location,e.cut,e.qty||'',e.price||'',(parseFloat(e.qty)||0)*(parseFloat(e.price)||0)||'',e.status,e.followup||'','"'+(e.notes||'').replace(/"/g,"'")+'"'].join(','));
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent([headers.join(','),...rows].join('\n'));
+  a.download='omi_gyu_pipeline_'+today()+'.csv';a.click();
+}
+
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
+loadData();
+</script>
+</body>
+</html>
